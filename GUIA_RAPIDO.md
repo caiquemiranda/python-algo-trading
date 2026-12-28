@@ -6,7 +6,7 @@ Este guia fornece instruções rápidas para começar a utilizar o projeto Pytho
 
 ### Opção 1: Instalação Local
 
-1. Certifique-se de ter Python 3.7+ instalado
+1. Certifique-se de ter Windows de 64 bits e Python 3.10
 2. Instale o MetaTrader 5 em seu computador
 3. Clone o repositório
 4. Instale as dependências:
@@ -19,15 +19,17 @@ pip install -r requirements.txt
 
 ```bash
 docker build -t python-algo-trading .
-docker run -it -p 8888:8888 python-algo-trading
+docker run --rm -it -p 127.0.0.1:8888:8888 python-algo-trading
 ```
+
+No Docker funcionam apenas os scripts sem MetaTrader 5. Veja [DOCKER_INSTRUCOES.md](DOCKER_INSTRUCOES.md).
 
 ## Primeiros Passos
 
 ### 1. Configurar o MetaTrader 5
 
 1. Abra o MetaTrader 5
-2. Configure uma conta demo ou real
+2. Configure uma conta demo
 3. Faça login na plataforma
 
 ### 2. Testar a Conexão
@@ -58,9 +60,12 @@ python 06-coleta_ativos_olhc_mt5.py
 
 2. **Compra na Queda**
    - Arquivo: `11-estrategia_compra_queda_yfinance.py`
-   - Descrição: Estratégia que busca comprar ativos após quedas significativas
+   - Descrição: Estratégia que busca comprar no pregão seguinte a um dia de queda
 
 ## Execução de Ordens
+
+> [!CAUTION]
+> Estes scripts enviam ordens em loop para a conta aberta no MetaTrader 5. Eles só operam em conta demo. Leia [Scripts que enviam ordens](README.md#scripts-que-enviam-ordens) antes de executar.
 
 Para executar ordens automaticamente:
 
@@ -68,7 +73,7 @@ Para executar ordens automaticamente:
 python 12-envio_ordem_mt5.py
 ```
 
-Para fechar ordens:
+Para abrir e fechar posições em sequência:
 
 ```bash
 python 13-ordem_fechamento_mt5.py
@@ -84,11 +89,11 @@ O projeto inclui diversos modelos preditivos:
 
 2. **Regressão Linear**
    - Arquivo: `15-regressao_linear.py`
-   - Uso: Previsão de preços baseada em regressão linear
+   - Uso: Previsão de retornos baseada em regressão linear
 
 3. **Redes Neurais**
    - Arquivo: `16-rede_neural.py`
-   - Uso: Previsão avançada de preços usando redes neurais
+   - Uso: Previsão da direção do preço usando redes neurais
 
 ## Notebooks Jupyter
 

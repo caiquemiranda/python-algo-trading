@@ -91,17 +91,14 @@ data['soma_max'] = data['retorno_acumulado'].cummax()
 data[['retorno_acumulado', 'soma_max']].dropna().plot(figsize=(12,6))
 plt.show()
 
-# variavel rebaixamento
-rebaixamento = (data['soma_max'] - data['retorno_acumulado']).max()
-drawdown = data['soma_max'] - data['retorno_acumulado']
-print(f'Rebaixamento: {rebaixamento:.2f}% ')
+# variavel rebaixamento, em relação ao ultimo pico
+drawdown = 1 - data['retorno_acumulado'] / data['soma_max']
+print(f'Rebaixamento: {drawdown.max():.2%}')
 
-# tempo de rebaixamento
-temp = drawdown[drawdown == 0]
-periodos_rebaixamento = (temp.index[1:].to_pydatetime() - temp.index[:-1].to_pydatetime())
-
-# periodo maximo de rebaixamento
-print(periodos_rebaixamento.max())
+# maior periodo entre picos, contando o tempo desde o ultimo pico até hoje
+picos = drawdown[drawdown == 0].index
+datas = picos.append(data.index[-1:])
+print(f'Maior periodo sem novo pico: {(datas[1:] - datas[:-1]).max().days} dias')
 
 # encerrando conexão
 mt5.shutdown()

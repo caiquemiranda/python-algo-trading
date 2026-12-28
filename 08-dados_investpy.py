@@ -28,6 +28,6 @@ inv.get_stocks_information(ativo,
 petr = inv.search_quotes(text= 'petrobras', 
                          products=['stocks'], 
                          countries=['Brazil'], 
-                         r_results=1)
+                         n_results=1)
 #print(petr)
 petr.retrieve_technical_indicators(interval='daily')
