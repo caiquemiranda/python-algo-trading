@@ -1,5 +1,7 @@
 # Python Algo Trading
 
+[![Testes](https://github.com/caiquemiranda/python-algo-trading/actions/workflows/testes.yml/badge.svg)](https://github.com/caiquemiranda/python-algo-trading/actions/workflows/testes.yml)
+
 Scripts de estudo sobre trading algorítmico em Python: conexão com o MetaTrader 5, coleta de cotações, backtest de estratégias, envio de ordens e modelos de previsão.
 
 > [!CAUTION]
@@ -108,6 +110,15 @@ Quantidade, stop, alvo e horário ficam no início de cada arquivo. Se aparecer 
 ## Aviso de risco
 
 Este projeto é educacional e não é recomendação de investimento. Operações alavancadas podem causar perdas maiores que o valor depositado. O autor não se responsabiliza por perdas financeiras causadas pelo uso do código.
+
+## Testes
+
+Os testes usam um MetaTrader 5 e cotações simulados: não acessam a internet nem enviam ordens. Eles conferem a trava de conta demo, o conteúdo das ordens e os cálculos dos scripts 07 e 09 a 16.
+
+```bash
+pip install -r requirements.txt pytest
+pytest
+```
 
 ## Licença
 
